@@ -1,0 +1,31 @@
+name: Build Tasmota MCP23017
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install PlatformIO
+        run: |
+          pip install platformio
+
+      - name: Build
+        run: |
+          pio run -e tasmota
+
+      - name: Upload Firmware
+        uses: actions/upload-artifact@v4
+        with:
+          name: tasmota-mcp23xxx
+          path: .pio/build/tasmota/firmware.bin

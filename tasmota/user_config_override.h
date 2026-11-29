@@ -1,5 +1,7 @@
 #ifndef _USER_CONFIG_OVERRIDE_H_
 #define _USER_CONFIG_OVERRIDE_H_
+#define USE_UFILESYS
+#define USE_LITTLEFS
 
 #define USE_MCP23XXX_DRV
 

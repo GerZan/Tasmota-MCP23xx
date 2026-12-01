@@ -4,5 +4,7 @@
 #define USE_LITTLEFS
 
 #define USE_MCP23XXX_DRV
+#define USE_I2C
+#define USE_ADS1115
 
 #endif
